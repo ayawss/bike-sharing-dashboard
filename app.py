@@ -30,32 +30,71 @@ st.markdown(
     h1,h2,h3,h4, .stMarkdown p, label, .hero, .kpi, .insight {{
         font-family: 'Plus Jakarta Sans', sans-serif;
     }}
-    .hero {{
-        background: linear-gradient(120deg, {NAVY} 0%, #0F3D4C 60%, #0E6B66 100%);
-        border-radius: 22px; padding: 34px 40px; color: white; margin-bottom: 18px;
-        position: relative; overflow: hidden;
-    }}
-    .hero:after {{content: "🚲"; position: absolute; right: 36px; top: 10px; font-size: 120px; opacity: .13;}}
-    .hero h1 {{color: white; font-size: 2.3rem; font-weight: 800; margin: 0 0 6px 0; padding: 0;}}
-    .hero p {{color: #B6CBD6; font-size: 1.02rem; margin: 0; max-width: 700px;}}
-    .chips {{margin-top: 16px;}}
-    .chip {{display:inline-block; background: rgba(255,255,255,.12); color:#E6FFFB;
-        border-radius: 999px; padding: 5px 14px; font-size: .82rem; margin-right: 8px;}}
+    .topbar {{display:flex; align-items:center; justify-content:space-between; background:white;
+        border-radius:16px; padding:10px 18px; margin-bottom:14px; box-shadow:0 2px 10px rgba(11,31,51,.06);}}
+    .brand {{display:flex; align-items:center; gap:12px; font-family:'Plus Jakarta Sans',sans-serif;}}
+    .logo {{width:38px; height:38px; border-radius:11px; background:linear-gradient(135deg,{TEAL},#0E6B66);
+        display:flex; align-items:center; justify-content:center;}}
+    .brand b {{color:{NAVY}; font-size:1rem; display:block; line-height:1.15;}}
+    .brand small {{color:{SLATE}; font-size:.75rem;}}
+    .pills span {{display:inline-block; border:1px solid #E1E8EF; background:#F8FAFC; color:{NAVY};
+        border-radius:999px; padding:5px 13px; font-size:.78rem; margin-left:8px;
+        font-family:'Plus Jakarta Sans',sans-serif;}}
+    .pills i {{display:inline-block; width:8px; height:8px; border-radius:50%; background:#22C55E; margin-right:7px;}}
+    .hero {{background: linear-gradient(120deg, {NAVY} 0%, #0F3D4C 60%, #0E6B66 100%);
+        background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+                          linear-gradient(120deg, {NAVY} 0%, #0F3D4C 60%, #0E6B66 100%);
+        background-size: 18px 18px, 100% 100%;
+        border-radius: 22px; padding: 30px 36px 26px; color: white; margin-bottom: 16px;}}
+    .hero h1 {{color: white; font-size: 2rem; font-weight: 800; margin: 0 0 6px 0; padding: 0;}}
+    .hero p {{color: #B6CBD6; font-size: 1rem; margin: 0 0 22px 0; max-width: 720px;}}
+    .strip {{display:flex; flex-wrap:wrap; gap:0; border-top:1px solid rgba(255,255,255,.16); padding-top:16px;}}
+    .strip div {{flex:1; min-width:150px; padding-right:16px;}}
+    .strip div + div {{padding-left:20px; border-left:1px solid rgba(255,255,255,.16);}}
+    .strip small {{display:block; color:#9FBCC9; font-size:.74rem; letter-spacing:.04em; text-transform:uppercase;}}
+    .strip b {{font-size:1.45rem; font-weight:800;}}
     .kpi {{background: white; border-radius: 16px; padding: 18px 20px;
         box-shadow: 0 2px 10px rgba(11,31,51,.06); border-top: 4px solid var(--c);}}
     .kpi .l {{color: {SLATE}; font-size: .82rem; font-weight: 500;}}
     .kpi .v {{color: {NAVY}; font-size: 1.85rem; font-weight: 800; line-height: 1.25;}}
     .kpi .s {{color: {SLATE}; font-size: .78rem;}}
-    .insight {{background: white; border-radius: 16px; padding: 16px 20px; height: 100%;
-        box-shadow: 0 2px 10px rgba(11,31,51,.06); color: {NAVY};}}
+    .insight {{background: white; border-radius: 16px; padding: 14px 20px 16px; height: 100%;
+        box-shadow: 0 2px 10px rgba(11,31,51,.06); color: {NAVY}; border-left: 5px solid {TEAL};}}
+    .insight .tag {{font-size:.68rem; font-weight:800; letter-spacing:.08em; color:{SLATE}; margin-bottom:4px;}}
     .insight b {{color: #0E6B66;}}
+    .sec {{display:flex; align-items:center; gap:10px; margin: 20px 0 10px;
+        font-family:'Plus Jakarta Sans',sans-serif;}}
+    .sec span {{width:5px; height:30px; border-radius:4px; background:{AMBER};}}
+    .sec b {{color:{NAVY}; font-size:1.08rem; display:block; line-height:1.2;}}
+    .sec small {{color:{SLATE}; font-size:.8rem;}}
     .badge {{display:inline-block; padding: 6px 16px; border-radius: 999px; font-weight: 800;
-        font-family: 'Plus Jakarta Sans', sans-serif; color: white;}}
-    .stTabs [data-baseweb="tab-list"] {{gap: 6px; background: white; padding: 6px; border-radius: 14px;
+        font-family: 'Plus Jakarta Sans', sans-serif; color: white; margin-bottom: 6px;}}
+    .foot {{text-align:center; color:{SLATE}; font-size:.78rem; margin-top:28px;
+        font-family:'Plus Jakarta Sans',sans-serif;}}
+
+    /* ---- tab utama ---- */
+    [data-baseweb="tab-list"] {{gap: 6px; background: white; padding: 6px; border-radius: 16px;
         box-shadow: 0 2px 10px rgba(11,31,51,.06); flex-wrap: wrap;}}
-    .stTabs [data-baseweb="tab"] {{height: 42px; border-radius: 10px; padding: 0 18px; font-weight: 700;}}
-    .stTabs [aria-selected="true"] {{background: {NAVY}; color: white !important;}}
-    .stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] {{display: none;}}
+    button[data-baseweb="tab"] {{height: 42px; border-radius: 12px; padding: 0 22px; background: transparent;}}
+    button[data-baseweb="tab"] p {{font-weight: 700; color: {NAVY}; font-family: 'Plus Jakarta Sans', sans-serif;}}
+    button[data-baseweb="tab"]:hover {{background: #EEF3F7;}}
+    button[data-baseweb="tab"][aria-selected="true"] {{background: linear-gradient(120deg, {NAVY}, #0E6B66);}}
+    button[data-baseweb="tab"][aria-selected="true"] p {{color: white;}}
+    [data-baseweb="tab-highlight"], [data-baseweb="tab-border"] {{display: none !important;}}
+    /* ---- sub-tab (di dalam panel): gaya chip ---- */
+    [data-baseweb="tab-panel"] [data-baseweb="tab-list"] {{background: transparent; box-shadow: none; padding: 0;}}
+    [data-baseweb="tab-panel"] button[data-baseweb="tab"] {{height: 38px; padding: 0 18px; background: white;
+        border: 1px solid #DDE5ED; border-radius: 999px;}}
+    [data-baseweb="tab-panel"] button[data-baseweb="tab"][aria-selected="true"] {{
+        background: #0E6B66; border-color: #0E6B66;}}
+    /* ---- sudut membulat untuk komponen lain ---- */
+    div[data-baseweb="select"] > div, div[data-baseweb="input"], div[data-baseweb="base-input"] {{
+        border-radius: 12px !important;}}
+    div[data-testid="stPlotlyChart"] {{background: white; border-radius: 16px; padding: 10px 12px;
+        box-shadow: 0 2px 10px rgba(11,31,51,.06);}}
+    div[data-testid="stDataFrame"] {{border-radius: 14px; overflow: hidden;}}
+    div[data-testid="stAlert"] {{border-radius: 14px;}}
+    div[data-testid="stExpander"] {{border-radius: 14px; background: white; overflow: hidden;}}
     div[data-testid="stVerticalBlockBorderWrapper"] {{background: white; border-radius: 16px;}}
     </style>
     """,
@@ -69,8 +108,13 @@ def kpi(col, label, value, sub="", color=TEAL):
                  unsafe_allow_html=True)
 
 
-def insight(col, text):
-    col.markdown(f'<div class="insight">{text}</div>', unsafe_allow_html=True)
+def insight(col, text, tag="INSIGHT"):
+    col.markdown(f'<div class="insight"><div class="tag">{tag}</div>{text}</div>', unsafe_allow_html=True)
+
+
+def section(title, sub=""):
+    st.markdown(f'<div class="sec"><span></span><div><b>{title}</b><small>{sub}</small></div></div>',
+                unsafe_allow_html=True)
 
 
 def style(fig, h=380):
@@ -145,21 +189,33 @@ def chrono_test():
 
 
 # ---------------------------------------------------------------- HERO
+_tc = chrono_test()
+_m = evaluate(_tc["cnt"], _tc["prediksi"])
+_acc = (tier(_tc["cnt"]) == tier(_tc["prediksi"])).mean() * 100
 st.markdown(
     f"""
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3.5"/>
+          <circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17l4-8h5l4 8M9.5 9L12 17M14.5 9l-1-3h-2"/></svg></div>
+        <div><b>Bike Sharing Analytics</b><small>Proyek Akhir Pengantar Data Science</small></div>
+      </div>
+      <div class="pills"><span><i></i>Model aktif</span><span>Decision Tree</span><span>Data 2011–2012</span></div>
+    </div>
     <div class="hero">
       <h1>Dashboard Prakiraan Permintaan Penyewaan Sepeda</h1>
-      <p>Prediksi jumlah penyewaan per jam berdasarkan faktor waktu dan kondisi cuaca
-      dengan Decision Tree Regression, mengikuti alur CRISP-DM.</p>
-      <div class="chips">
-        <span class="chip">{len(df):,} data per jam</span>
-        <span class="chip">2011 – 2012</span>
-        <span class="chip">Uji kronologis 7 Agu – 31 Des 2012</span>
+      <p>Pantau pola permintaan, ukur akurasi model, dan simulasikan kondisi operasional per jam.</p>
+      <div class="strip">
+        <div><small>Total penyewaan</small><b>{df['cnt'].sum():,}</b></div>
+        <div><small>Rata-rata per jam</small><b>{df['cnt'].mean():.1f}</b></div>
+        <div><small>R² (data uji)</small><b>{_m['R2']:.3f}</b></div>
+        <div><small>Akurasi tingkat</small><b>{_acc:.1f}%</b></div>
       </div>
     </div>
     """, unsafe_allow_html=True)
 
-tab_ov, tab_ev, tab_pr = st.tabs(["📊  Overview & EDA", "🧠  Evaluasi Model", "🎯  Prediksi"])
+tab_ov, tab_ev, tab_pr = st.tabs(["Overview & EDA", "Evaluasi Model", "Prediksi"])
 
 # ================================================================ OVERVIEW
 with tab_ov:
@@ -172,6 +228,7 @@ with tab_ov:
         st.warning("Tidak ada data untuk filter ini.")
         st.stop()
 
+    section("Ringkasan", "Berdasarkan filter yang dipilih")
     jam_puncak = int(f.groupby("hr")["cnt"].mean().idxmax())
     hari_puncak = f.groupby("Hari")["cnt"].mean().idxmax()
     k = st.columns(4)
@@ -188,16 +245,16 @@ with tab_ov:
     share = wd.loc[win, "cnt"].sum() / wd["cnt"].sum() * 100
     st.write("")
     i = st.columns(3)
-    insight(i[0], f"📈 Rata-rata per jam naik dari <b>{ym[0]:.0f}</b> (2011) ke <b>{ym[1]:.0f}</b> (2012), "
+    insight(i[0], tag="TREN", text=f"Rata-rata per jam naik dari <b>{ym[0]:.0f}</b> (2011) ke <b>{ym[1]:.0f}</b> (2012), "
                   f"yaitu <b>+{(ym[1] / ym[0] - 1) * 100:.0f}%</b>.")
-    insight(i[1], f"🕗 Hari kerja puncaknya jam <b>{int(pw.idxmax()):02d}:00</b> ({pw.max():.0f}) dan "
+    insight(i[1], tag="POLA HARIAN", text=f"Hari kerja puncaknya jam <b>{int(pw.idxmax()):02d}:00</b> ({pw.max():.0f}) dan "
                   f"<b>08:00</b> ({pw[8]:.0f}); akhir pekan puncaknya jam <b>{int(po.idxmax()):02d}:00</b> ({po.max():.0f}).")
-    insight(i[2], f"⏱️ Di hari kerja, jam 07–09 & 16–19 menyumbang <b>{share:.1f}%</b> penyewaan "
+    insight(i[2], tag="JAM SIBUK", text=f"Di hari kerja, jam 07–09 & 16–19 menyumbang <b>{share:.1f}%</b> penyewaan "
                   f"dari hanya <b>{win.mean() * 100:.1f}%</b> jam.")
 
-    st.write("")
+    section("Eksplorasi data", "Klik tab untuk berpindah sudut pandang")
     t1, t2, t3, t4, t5, t6, t7 = st.tabs(["Pola per jam", "Heatmap", "Tren bulanan", "Musim & cuaca",
-                                          "Suhu & kelembapan", "Distribusi & korelasi", "▶ Animasi"])
+                                          "Suhu & kelembapan", "Distribusi & korelasi", "Animasi per jam"])
 
     with t1:
         jenis = st.radio("Bandingkan", ["Hari kerja vs akhir pekan / libur", "Casual vs registered"], horizontal=True)
@@ -277,7 +334,7 @@ with tab_ov:
         b.plotly_chart(style(fig, 440))
 
     with t7:
-        st.caption("Tekan ▶ untuk melihat permintaan berubah jam demi jam sepanjang hari.")
+        st.caption("Tekan tombol putar untuk melihat permintaan berubah jam demi jam sepanjang hari.")
         a_df = f.groupby(["hr", "Hari"])["cnt"].mean().reset_index()
         fig = px.bar(a_df, x="Hari", y="cnt", animation_frame="hr", category_orders={"Hari": HARI},
                      range_y=[0, a_df["cnt"].max() * 1.1], color_discrete_sequence=[TEAL])
@@ -294,6 +351,7 @@ with tab_ev:
     st.caption(f"Model Decision Tree hasil tuning (max_depth=16, min_samples_split=10), diuji pada 20% periode terakhir "
                f"({tc['dteday'].min():%d %b %Y} – {tc['dteday'].max():%d %b %Y}, {len(tc):,} jam). "
                f"Angka dihitung langsung dari model.")
+    section("Kinerja model", "Metrik pada data uji kronologis")
     m = st.columns(4)
     kpi(m[0], "RMSE", f"{live['RMSE']:.3f}", "rata-rata selisih kuadrat", TEAL)
     kpi(m[1], "MAE", f"{live['MAE']:.3f}", "rata-rata selisih absolut", AMBER)
@@ -387,12 +445,12 @@ with tab_ev:
         det = ((prd == "Tinggi") & tinggi).sum() / max(tinggi.sum(), 1) * 100
         ben = ((prd == "Tinggi") & tinggi).sum() / max((prd == "Tinggi").sum(), 1) * 100
         with b:
-            insight(st, f"🎯 Akurasi tingkat permintaan: <b>{acc:.1f}%</b>")
+            insight(st, tag="AKURASI", text=f"Akurasi tingkat permintaan: <b>{acc:.1f}%</b>")
             st.write("")
-            insight(st, f"🔔 Jam <b>Tinggi</b> yang berhasil terdeteksi: <b>{det:.1f}%</b>; "
+            insight(st, tag="DETEKSI JAM TINGGI", text=f"Jam <b>Tinggi</b> yang berhasil terdeteksi: <b>{det:.1f}%</b>; "
                         f"prediksi Tinggi yang benar: <b>{ben:.1f}%</b>.")
             st.write("")
-            insight(st, f"📏 Batas tingkat (kuartil data latih): ≤ <b>{lo:.0f}</b> Rendah, ≥ <b>{hi:.0f}</b> Tinggi.")
+            insight(st, tag="AMBANG", text=f"Batas tingkat (kuartil data latih): ≤ <b>{lo:.0f}</b> Rendah, ≥ <b>{hi:.0f}</b> Tinggi.")
         tree = pipe.named_steps["model"]
         nm = [n.split("__")[1] for n in pipe.named_steps["preprocessing"].get_feature_names_out()]
         imp = pd.Series(tree.feature_importances_, index=nm)
@@ -406,7 +464,7 @@ with tab_ev:
 
 # ================================================================ PREDIKSI
 with tab_pr:
-    p1, p2 = st.tabs(["🎛️ Skenario bebas", "📅 Simulasi satu hari (data uji)"])
+    p1, p2 = st.tabs(["Skenario bebas", "Simulasi satu hari (data uji)"])
     musim_bulan = df.groupby("mnth")["season"].agg(lambda s: s.mode()[0]).to_dict()
 
     with p1:
@@ -451,7 +509,7 @@ with tab_pr:
                                  {"range": [lo, hi], "color": "#CFF5F0"},
                                  {"range": [hi, 900], "color": "#FDE7B0"}]}))
             st.plotly_chart(style(g, 270))
-            insight(st, f"💡 <b>Saran operasional:</b> {saran}")
+            insight(st, f"{saran}", tag="SARAN OPERASIONAL")
             harian = pd.DataFrame([baris(h) for h in range(24)])
             harian["Prediksi"] = pipe.predict(harian[features])
             fig = px.area(harian, x="hr", y="Prediksi")
@@ -491,3 +549,6 @@ with tab_pr:
             st.plotly_chart(style(fig, 400))
             st.info(f"Jam diprediksi **Tinggi**: {ranges(dd.loc[tp == 'Tinggi', 'hr'])} · "
                     f"jam aktual **Tinggi**: {ranges(dd.loc[ta == 'Tinggi', 'hr'])}.")
+
+st.markdown('<div class="foot">Sumber data: Bike Sharing Dataset (UCI) · Dibangun dengan Streamlit, scikit-learn, dan Plotly</div>',
+            unsafe_allow_html=True)
